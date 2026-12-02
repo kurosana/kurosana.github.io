@@ -1,23 +1,284 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#e7eef2" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="description" content="ポケモンGOの対戦を補助する亜流計算ツール" />
-    <meta name="apple-mobile-web-app-title" content="亜流ダメ計GO" />
-    <title>亜流計算ツール</title>
-    <link rel="icon" href="./splash-icon.png" type="image/png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>亜流計算ツールGO</title>
+  <meta
+      name="description"
+      content="ポケモンGOのGBL・6-3向け対戦シミュレーション、個体値研究、パーティシート作成ができるiPhoneアプリです。"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;700&family=IBM+Plex+Mono:wght@600&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --accent: #0f9d8e;
+        --accent-deep: #07332e;
+        --text: #1a2733;
+        --text-muted: #4d5f6f;
+        --floor: #e7eef2;
+        --surface: #f7f9fb;
+        --border: #d4dde5;
+        --radius: 12px;
+        --max: 720px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: "IBM Plex Sans JP", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        background:
+          radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, white), transparent 55%),
+          var(--floor);
+      }
+
+      a {
+        color: var(--accent-deep);
+      }
+
+      .wrap {
+        width: min(100% - 2rem, var(--max));
+        margin: 0 auto;
+        padding: 1.25rem 0 2.5rem;
+      }
+
+      .hero {
+        display: grid;
+        gap: 1rem;
+        padding: 1.15rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: linear-gradient(145deg, #071a22 0%, #0c4a48 42%, #0f9d8e 120%);
+        color: #f7f9fb;
+        box-shadow: 0 10px 28px rgb(7 26 34 / 18%);
+      }
+
+      .hero-kicker {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        opacity: 0.92;
+      }
+
+      .hero h1 {
+        margin: 0.15rem 0 0;
+        font-size: clamp(1.35rem, 4.8vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .hero-lead {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: rgb(247 249 251 / 92%);
+      }
+
+      .hero-shot {
+        display: block;
+        width: min(100%, 280px);
+        margin: 0.25rem auto 0;
+        border-radius: 10px;
+        border: 1px solid rgb(255 255 255 / 18%);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+      }
+
+      .actions {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.35rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.55rem 1rem;
+        border-radius: var(--radius);
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        border: 1px solid color-mix(in srgb, var(--accent) 70%, black);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--accent-deep);
+        border: 1px solid var(--border);
+      }
+
+      .btn-ghost {
+        background: rgb(255 255 255 / 10%);
+        color: #fff;
+        border: 1px solid rgb(255 255 255 / 22%);
+      }
+
+      section {
+        margin-top: 1.35rem;
+      }
+
+      .panel {
+        padding: 1rem 1.05rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .panel h2 {
+        margin: 0 0 0.65rem;
+        color: var(--accent-deep);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .feature-grid {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .feature {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .feature img {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+      }
+
+      .feature strong {
+        color: var(--text);
+        font-size: 0.9375rem;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-weight: 600;
+      }
+
+      .links {
+        display: grid;
+        gap: 0.35rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9rem;
+      }
+
+      .credit {
+        margin: 0.35rem 0 0;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+
+      @media (min-width: 640px) {
+        .hero {
+          grid-template-columns: 1fr minmax(200px, 240px);
+          align-items: center;
+        }
+
+        .hero-copy {
+          order: 1;
+        }
+
+        .hero-shot {
+          order: 2;
+          margin: 0;
+          width: 100%;
+        }
+
+        .feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">ポケモンGO 対戦計算</p>
+          <h1>亜流計算ツールGO</h1>
+          <p class="hero-lead">あなたのGBL・6-3を、一歩先の次元へ。<br />シミュレート、個体値、パーティシートを1つに。</p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://apps.apple.com/jp/app/%E4%BA%9C%E6%B5%81%E8%A8%88%E7%AE%97%E3%83%84%E3%83%BC%E3%83%ABgo/id6829969504"
+              >App Store で入手</a
+            >
+            <a class="btn btn-ghost" id="support-link" href="#" rel="noopener noreferrer">お問い合わせ（Googleフォーム）</a>
+          </div>
+        </div>
+        <img class="hero-shot" src="assets/hero.png" width="1179" height="2556" alt="アプリ画面の紹介画像" />
+      </header>
+
+      <section class="panel">
+        <h2>できること</h2>
+        <div class="feature-grid">
+          <article class="feature">
+            <img src="assets/feature-sim.png" width="1179" height="2556" alt="シミュレータ画面" loading="lazy" />
+            <p><strong>対戦シミュレーション</strong><br />タイプ・技・シールドを指定して、通常対面と後追いを試算。</p>
+          </article>
+          <article class="feature">
+            <img src="assets/feature-party.png" width="1179" height="2556" alt="パーティ管理画面" loading="lazy" />
+            <p><strong>個体値・パーティシート</strong><br />育成の目安と、6-3見せ合い用シートを同じアプリで。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>関連</h2>
+        <ul class="links">
+          <li><a href="https://kurosana.github.io/ku6-3naTool/">Ku6-3naTool（Web版パーティシート）</a></li>
+          <li><a href="https://embrabat-report.net/entry/off/aryukeisan_pogo_ex">紹介記事（はてなブログ）</a></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>クレジット</h2>
+        <p class="credit">使用しているドット絵は転寝みるくさん(@komori541milk)からお借りしています。</p>
+        <p class="credit">©Niantic, Inc. ©Pokémon. ©Nintendo/Creatures Inc. /GAME FREAK inc.</p>
+        <p class="credit">使用しているゲームの著作権および商標権、その他知的財産権は、当該コンテンツの発信元に帰属します。</p>
+      </section>
+    </div>
+    <script>
+      // App Store Connect のサポートURLと同じ Googleフォームに差し替えてください。
+      const SUPPORT_FORM_URL = "https://forms.gle/xxxxxxxxxxxxxxxx";
+      const support = document.getElementById("support-link");
+      if (SUPPORT_FORM_URL.includes("forms.gle/xxxx")) {
+        support.setAttribute("href", "https://x.com/kurosana309637");
+        support.textContent = "お問い合わせ（X: @kurosana309637）";
+      } else {
+        support.setAttribute("href", SUPPORT_FORM_URL);
+      }
+    </script>
   </body>
 </html>
